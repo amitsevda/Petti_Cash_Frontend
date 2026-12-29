@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+
+  --color-canvas: #f4f8fd;
+  --color-ink: #0b0b1a;
+  --color-muted: #5b6478;
+  --color-line: #e3e9f2;
+  --color-brand-cyan: #06c0cd;
+  --color-brand-indigo: #5113b8;
+  --color-brand-green: #00c46a;
+
+  /* Chart colours, checked for contrast and colour blindness. Keep the order. */
+  --color-series-1: #0a9fb5;
+  --color-series-2: #6a35d0;
+  --color-series-3: #00a35a;
+
+  --shadow-card: 0 1px 2px rgb(30 60 110 / 0.05), 0 10px 30px -12px rgb(30 60 110 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(30 60 110 / 0.05), 0 22px 44px -16px rgb(50 40 140 / 0.28);
+  --shadow-brand: 0 10px 22px -10px rgb(60 60 180 / 0.55);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-rise: rise 0.55s var(--ease-out-soft) backwards;
+  --animate-fade: fade 0.3s ease-out backwards;
+  --animate-grow-x: grow-x 0.9s var(--ease-out-soft) backwards;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-drift: drift 14s ease-in-out infinite alternate;
+  --animate-breathe: breathe 1.4s ease-in-out infinite;
+
+  --animate-blink: blink 5s ease-in-out infinite;
+  --animate-shake: shake 0.5s ease-in-out;
+  --animate-flip: flip 0.7s var(--ease-out-soft);
+
+  @keyframes blink {
+    0%,
+    94%,
+    100% {
+      transform: scaleY(1);
+    }
+    97% {
+      transform: scaleY(0.08);
+    }
+  }
+  @keyframes shake {
+    20%,
+    60% {
+      transform: translateX(-9px);
+    }
+    40%,
+    80% {
+      transform: translateX(9px);
+    }
+  }
+  /* A coin toss, drawn flat: the width goes through zero and back */
+  @keyframes flip {
+    25% {
+      transform: translateY(-22px) scaleX(0);
+    }
+    50% {
+      transform: translateY(-30px) scaleX(-1);
+    }
+    75% {
+      transform: translateY(-16px) scaleX(0);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+  @keyframes drift {
+    to {
+      transform: translate(-60px, 30px) scale(1.15);
+    }
+  }
+  @keyframes breathe {
+    50% {
+      transform: scale(1.08);
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-indigo);
+    outline-offset: 2px;
+  }
+
+  /* People who turn motion off in their system settings get none of it. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 1ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+@utility brand-gradient {
+  background-image: linear-gradient(100deg, #0a8fa3, var(--color-brand-indigo));
+}
+
+@utility brand-text {
+  background-image: linear-gradient(100deg, #0a9fb5, var(--color-brand-indigo));
+  background-clip: text;
+  color: transparent;
+}
+
+/* Placeholder block shown while data loads */
+@utility skeleton {
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, #e9eef6 25%, #f6f9fd 50%, #e9eef6 75%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
